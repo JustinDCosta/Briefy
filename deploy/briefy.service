@@ -1,0 +1,44 @@
+[Unit]
+Description=Briefy — feed, to-dos and watch list (web app + scheduler)
+Documentation=file:///opt/briefy/README.md
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=briefy
+Group=briefy
+WorkingDirectory=/opt/briefy
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/briefy/.venv/bin/python /opt/briefy/main.py serve
+Restart=always
+RestartSec=5
+# Exit 2 = invalid .env: restarting cannot help.
+RestartPreventExitStatus=2
+
+# Sandboxing: read-only system; the app can only write its database in state/.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=-/opt/briefy/state
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
