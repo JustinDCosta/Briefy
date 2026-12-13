@@ -1,0 +1,2 @@
+# Unix line endings everywhere: systemd units and shell scripts break on CRLF.
+* text=auto eol=lf
